@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-23",
+  "baseUrl": "https://api.qtrade.top",
+  "payment": {
+    "protocol": "x402",
+    "version": 2,
+    "scheme": "exact",
+    "network": "eip155:196",
+    "token": "USD₮0",
+    "asset": "0x779ded0c9e1022225f8e0630b35a9b54be713736",
+    "decimals": 6,
+    "payTo": "0x7766c4ab24a00832ea45afa9691106892d386a02"
+  },
+  "services": [
+    {
+      "id": "preflight",
+      "agentId": "3884",
+      "name": "Preflight Risk Check API",
+      "description": "Checks pending EVM transactions before wallet signing and returns a 0-100 safety score, verdict, risk flags, decoded action, and signing recommendation.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/preflight",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/preflight",
+      "tags": [
+        "web3",
+        "evm",
+        "transaction-risk",
+        "preflight",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "chain": "Required string. One of ethereum, base, bnb, xlayer, polygon. POST application/json using exampleBody. On OKX paid endpoints, RPC failures return 503 before payment; retry after 10 seconds. Successful chain reads may be reused for up to 120 seconds (observedAt and snapshotMaxAgeSeconds in result).",
+        "from": "Required. EVM signer/wallet address.",
+        "to": "Optional. EVM target contract or recipient address.",
+        "data": "Optional. Hex calldata. Defaults to 0x.",
+        "value": "Optional. Native value in wei as a decimal string. Defaults to 0."
+      },
+      "exampleBody": {
+        "chain": "ethereum",
+        "from": "0x0000000000000000000000000000000000000001",
+        "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "data": "0x",
+        "value": "0"
+      }
+    },
+    {
+      "id": "approval-exposure",
+      "agentId": "3884",
+      "name": "Approval Exposure Check API",
+      "description": "Checks supplied ERC-20 allowances and NFT operator approvals; returns a 0-100 safety score (higher is safer), raw allowances and revoke recommendations. Timestamped pre-payment snapshots may be reused for up to 120 seconds.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/approval-exposure",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/approval-exposure",
+      "tags": [
+        "web3",
+        "evm",
+        "approval",
+        "allowance",
+        "wallet-risk",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "chain": "Required string. One of ethereum, base, bnb, xlayer, polygon. POST application/json using exampleBody. On OKX paid endpoints, RPC failures return 503 before payment; retry after 10 seconds. Successful chain reads may be reused for up to 120 seconds (observedAt and snapshotMaxAgeSeconds in result).",
+        "wallet": "Required. EVM wallet address whose approvals should be checked.",
+        "tokens": "Array of objects {token: string, spender: string}, max 25. Each string is a 0x-prefixed 40-hex address. At least one pair here or in nftOperators. token must be an ERC-20 contract on chain; spender may be an ordinary address.",
+        "nftOperators": "Array of objects {collection: string, operator: string}, max 25. Addresses are 0x-prefixed 40-hex strings. collection must implement isApprovedForAll on chain. At least one pair across both arrays. Reads occur before payment; snapshots may be reused up to 120 seconds, with observedAt and snapshotMaxAgeSeconds returned. HTTP 400: fix parameters using exampleBody; 503: check contract/chain or retry after 10s; neither requests payment."
+      },
+      "exampleBody": {
+        "chain": "ethereum",
+        "wallet": "0x0000000000000000000000000000000000000001",
+        "tokens": [
+          {
+            "token": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+            "spender": "0x0000000000000000000000000000000000000002"
+          }
+        ],
+        "nftOperators": []
+      }
+    },
+    {
+      "id": "address-trust",
+      "agentId": "3884",
+      "name": "Address Trust Check API",
+      "description": "Checks an EVM address before transfer or interaction and returns a 0-100 trust score, contract status, transaction-count hints, and risk flags.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/address-trust",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/address-trust",
+      "tags": [
+        "web3",
+        "evm",
+        "address-risk",
+        "transfer-safety",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "chain": "Required string. One of ethereum, base, bnb, xlayer, polygon. POST application/json using exampleBody. On OKX paid endpoints, RPC failures return 503 before payment; retry after 10 seconds. Successful chain reads may be reused for up to 120 seconds (observedAt and snapshotMaxAgeSeconds in result).",
+        "address": "Required. EVM address to check before transfer or interaction."
+      },
+      "exampleBody": {
+        "chain": "ethereum",
+        "address": "0x0000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "id": "token-tradeability",
+      "agentId": "3884",
+      "name": "Token Tradeability Check API",
+      "description": "Checks a token contract surface before trading and returns a 0-100 tradeability score, metadata availability, ownership hints, and deterministic risk flags.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/token-tradeability",
+      "referencePriceUsd": "0.03",
+      "docsUrl": "https://api.qtrade.top/free/schema/token-tradeability",
+      "tags": [
+        "web3",
+        "evm",
+        "token-risk",
+        "tradeability",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "chain": "Required string. One of ethereum, base, bnb, xlayer, polygon. POST application/json using exampleBody. On OKX paid endpoints, RPC failures return 503 before payment; retry after 10 seconds. Successful chain reads may be reused for up to 120 seconds (observedAt and snapshotMaxAgeSeconds in result).",
+        "token": "Required. EVM token contract address to screen before trading."
+      },
+      "exampleBody": {
+        "chain": "ethereum",
+        "token": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      }
+    },
+    {
+      "id": "agent-counterparty",
+      "agentId": "3884",
+      "name": "Agent Counterparty Risk API",
+      "description": "Scores an agent counterparty from caller-supplied marketplace metrics and returns a 0-100 counterparty risk score and decision flags.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/agent-counterparty",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/agent-counterparty",
+      "tags": [
+        "agent",
+        "counterparty-risk",
+        "marketplace",
+        "reputation",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "agentId": "Optional numeric id for labeling only. This service does not look up marketplace data by id.",
+        "soldCount": "Required. Non-negative integer count of completed or sold service calls.",
+        "rating": "Required. Rating normalized to 0-100, not a 0-5 star value.",
+        "serviceCount": "Required. Non-negative integer count of listed services.",
+        "minPrice": "Optional. Lowest service price as a decimal string.",
+        "listed": "Required boolean. Whether the counterparty is currently listed. Missing core metrics are rejected before payment."
+      },
+      "exampleBody": {
+        "agentId": "3884",
+        "soldCount": 9,
+        "rating": 100,
+        "serviceCount": 6,
+        "minPrice": "0.01",
+        "listed": true
+      }
+    },
+    {
+      "id": "url-drain-risk",
+      "agentId": "3884",
+      "name": "URL Drain Risk API",
+      "description": "Checks a URL before an agent opens it and returns a 0-100 drain/phishing risk score, hostname signals, and safety recommendation.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/url-drain-risk",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/url-drain-risk",
+      "tags": [
+        "url-risk",
+        "phishing",
+        "wallet-drain",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "url": "Required. Absolute URL to check before opening.",
+        "expectedDomain": "Optional. Expected hostname or domain for mismatch detection."
+      },
+      "exampleBody": {
+        "url": "https://example.com",
+        "expectedDomain": "example.com"
+      }
+    },
+    {
+      "id": "defi-protocol-health",
+      "agentId": "5570",
+      "name": "Protocol Health Score API",
+      "description": "Scores a DeFi protocol from DefiLlama TVL, TVL momentum, and chain diversification, returning a 0-100 health score and flags.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/defi/protocol-health",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/defi-protocol-health",
+      "tags": [
+        "defi",
+        "protocol",
+        "tvl",
+        "risk-score",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "protocol": "Required string at top level: DefiLlama protocol name/slug, e.g. aave, uniswap, lido. REST POST application/json, not MCP JSON-RPC. Example: {\"protocol\":\"aave\"}. Missing parameters:400 before payment. Unknown/missing upstream data:503 before payment. Snapshots up to120s with observedAt/snapshotMaxAgeSeconds."
+      },
+      "exampleBody": {
+        "protocol": "aave"
+      }
+    },
+    {
+      "id": "defi-yield-pool-risk",
+      "agentId": "5570",
+      "name": "Yield Pool Risk Score API",
+      "description": "Ranks DeFi yield pools by TVL, APY reasonableness, stablecoin status, and impermanent-loss hints.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/defi/yield-pool-risk",
+      "referencePriceUsd": "0.03",
+      "docsUrl": "https://api.qtrade.top/free/schema/defi-yield-pool-risk",
+      "tags": [
+        "defi",
+        "yield",
+        "apy",
+        "risk-score",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "chain": "Optional. Chain filter, for example Ethereum, Base, BSC, Arbitrum.",
+        "token": "Optional. Symbol filter, for example USDC, ETH, SOL.",
+        "minApy": "Optional. Minimum APY percentage.",
+        "risk": "Optional. low, medium, or high."
+      },
+      "exampleBody": {
+        "chain": "Ethereum",
+        "token": "USDC",
+        "minApy": 2,
+        "risk": "low"
+      }
+    },
+    {
+      "id": "defi-stablecoin-peg",
+      "agentId": "5570",
+      "name": "Stablecoin Peg Risk API",
+      "description": "Checks stablecoin peg risk from DefiLlama price and supply data, returning a 0-100 peg safety score.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/defi/stablecoin-peg",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/defi-stablecoin-peg",
+      "tags": [
+        "defi",
+        "stablecoin",
+        "peg",
+        "risk-score",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Stablecoin symbol or name, for example USDT, USDC, DAI."
+      },
+      "exampleBody": {
+        "symbol": "USDC"
+      }
+    },
+    {
+      "id": "defi-chain-momentum",
+      "agentId": "5570",
+      "name": "Chain Momentum API",
+      "description": "Scores a chain's DeFi momentum from covered protocol count, estimated TVL, and average 7d protocol TVL change.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/defi/chain-momentum",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/defi-chain-momentum",
+      "tags": [
+        "defi",
+        "chain",
+        "tvl",
+        "momentum",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "chain": "Required. Chain name, for example Ethereum, Base, BSC, Solana."
+      },
+      "exampleBody": {
+        "chain": "Base"
+      }
+    },
+    {
+      "id": "defi-protocol-revenue",
+      "agentId": "5570",
+      "name": "Protocol Revenue Signal API",
+      "description": "Scores a protocol revenue signal from recent DefiLlama fees data where available.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/defi/protocol-revenue",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/defi-protocol-revenue",
+      "tags": [
+        "defi",
+        "revenue",
+        "fees",
+        "protocol",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "protocol": "Required. DefiLlama protocol name or slug, for example uniswap, aave, lido."
+      },
+      "exampleBody": {
+        "protocol": "uniswap"
+      }
+    },
+    {
+      "id": "defi-opportunity-rank",
+      "agentId": "5570",
+      "name": "DeFi Opportunity Rank API",
+      "description": "Ranks DeFi yield opportunities by risk-adjusted yield score using DefiLlama pools data.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/defi/opportunity-rank",
+      "referencePriceUsd": "0.03",
+      "docsUrl": "https://api.qtrade.top/free/schema/defi-opportunity-rank",
+      "tags": [
+        "defi",
+        "yield",
+        "ranking",
+        "opportunity",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "risk": "Optional. low, medium, or high.",
+        "chain": "Optional. Chain filter.",
+        "token": "Optional. Symbol filter.",
+        "minTvlUsd": "Optional. Minimum pool TVL in USD."
+      },
+      "exampleBody": {
+        "risk": "low",
+        "token": "USDC",
+        "minTvlUsd": 10000000
+      }
+    },
+    {
+      "id": "market-funding-stress",
+      "agentId": "5578",
+      "name": "Funding Rate Stress Score API",
+      "description": "Scores futures funding-rate stress for a symbol and returns a 0-100 low-crowding score, funding metrics, and risk flags.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/market/funding-stress",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/market-funding-stress",
+      "tags": [
+        "market",
+        "futures",
+        "funding",
+        "crowding",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Base or USDT pair symbol, for example BTC, ETH, SOL, or BTCUSDT."
+      },
+      "exampleBody": {
+        "symbol": "BTC"
+      }
+    },
+    {
+      "id": "market-open-interest-anomaly",
+      "agentId": "5578",
+      "name": "Open Interest Anomaly API",
+      "description": "Scores whether open interest is anomalous versus its recent baseline and returns OI change metrics and flags.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/market/open-interest-anomaly",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/market-open-interest-anomaly",
+      "tags": [
+        "market",
+        "futures",
+        "open-interest",
+        "risk-score",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Base or USDT pair symbol, for example BTC, ETH, SOL, or BTCUSDT."
+      },
+      "exampleBody": {
+        "symbol": "BTC"
+      }
+    },
+    {
+      "id": "market-long-short-crowding",
+      "agentId": "5578",
+      "name": "Long Short Crowding API",
+      "description": "Scores futures long/short account crowding for a symbol and returns a 0-100 balanced-positioning score.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/market/long-short-crowding",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/market-long-short-crowding",
+      "tags": [
+        "market",
+        "futures",
+        "long-short",
+        "crowding",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Base or USDT pair symbol, for example BTC, ETH, SOL, or BTCUSDT.",
+        "period": "Optional. 5m, 15m, 30m, 1h, 4h, or 1d. Defaults to 5m."
+      },
+      "exampleBody": {
+        "symbol": "BTC",
+        "period": "5m"
+      }
+    },
+    {
+      "id": "market-liquidation-risk",
+      "agentId": "5578",
+      "name": "Liquidation Risk Pulse API",
+      "description": "Combines funding, open interest, long/short crowding, and volatility into a 0-100 low-liquidation-risk score.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/market/liquidation-risk",
+      "referencePriceUsd": "0.03",
+      "docsUrl": "https://api.qtrade.top/free/schema/market-liquidation-risk",
+      "tags": [
+        "market",
+        "futures",
+        "liquidation",
+        "risk-score",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Base or USDT pair symbol, for example BTC, ETH, SOL, or BTCUSDT."
+      },
+      "exampleBody": {
+        "symbol": "BTC"
+      }
+    },
+    {
+      "id": "market-volatility-regime",
+      "agentId": "5578",
+      "name": "Volatility Regime Score API",
+      "description": "Scores current realized volatility regime for a symbol and returns volatility metrics and risk flags.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/market/volatility-regime",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/market-volatility-regime",
+      "tags": [
+        "market",
+        "volatility",
+        "futures",
+        "risk-score",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Base or USDT pair symbol, for example BTC, ETH, SOL, or BTCUSDT.",
+        "interval": "Optional. 5m, 15m, 1h, 4h, or 1d. Defaults to 1h."
+      },
+      "exampleBody": {
+        "symbol": "BTC",
+        "interval": "1h"
+      }
+    },
+    {
+      "id": "market-cex-price-divergence",
+      "agentId": "5578",
+      "name": "CEX Price Divergence API",
+      "description": "Compares Binance and OKX spot prices and returns a 0-100 price-consistency score.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/market/cex-price-divergence",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/market-cex-price-divergence",
+      "tags": [
+        "market",
+        "cex",
+        "price",
+        "divergence",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Base or USDT pair symbol, for example BTC, ETH, SOL, or BTCUSDT."
+      },
+      "exampleBody": {
+        "symbol": "BTC"
+      }
+    },
+    {
+      "id": "market-trend-strength",
+      "agentId": "5578",
+      "name": "Trend Strength Score API",
+      "description": "Scores market trend strength from recent futures candles and returns direction, momentum, and consistency metrics.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/market/trend-strength",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/market-trend-strength",
+      "tags": [
+        "market",
+        "trend",
+        "momentum",
+        "futures",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Base or USDT pair symbol, for example BTC, ETH, SOL, or BTCUSDT.",
+        "interval": "Optional. 5m, 15m, 1h, 4h, or 1d. Defaults to 1h."
+      },
+      "exampleBody": {
+        "symbol": "BTC",
+        "interval": "1h"
+      }
+    },
+    {
+      "id": "market-breakout-fakeout",
+      "agentId": "5578",
+      "name": "Breakout Fakeout Risk API",
+      "description": "Scores breakout reliability from range break, volume expansion, and candle close quality.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/market/breakout-fakeout",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/market-breakout-fakeout",
+      "tags": [
+        "market",
+        "breakout",
+        "fakeout",
+        "volume",
+        "agent-tool"
+      ],
+      "requestBodyFields": {
+        "symbol": "Required. Base or USDT pair symbol, for example BTC, ETH, SOL, or BTCUSDT.",
+        "interval": "Optional. 5m, 15m, 1h, 4h, or 1d. Defaults to 1h."
+      },
+      "exampleBody": {
+        "symbol": "BTC",
+        "interval": "1h"
+      }
+    }
+  ]
+}
