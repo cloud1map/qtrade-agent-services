@@ -91,8 +91,8 @@ class PaymentContract(unittest.TestCase):
 
     def test_catalog_has_20_unique_rest_routes_and_examples(self):
         services = client.CATALOG['services']
-        self.assertEqual(len(services), 20)
-        self.assertEqual(len({s['id'] for s in services}), 20)
+        self.assertEqual(len(services), 38)
+        self.assertEqual(len({s['id'] for s in services}), 38)
         for s in services:
             self.assertTrue(s['endpoint'].startswith('https://api.qtrade.top/okx/'))
             self.assertEqual(s['method'], 'POST')

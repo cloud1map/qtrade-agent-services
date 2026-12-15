@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "verifiedAt": "2026-10-23",
+  "verifiedAt": "2026-12-15",
   "baseUrl": "https://api.qtrade.top",
   "payment": {
     "protocol": "x402",
@@ -525,6 +525,615 @@
       "exampleBody": {
         "symbol": "BTC",
         "interval": "1h"
+      }
+    },
+    {
+      "id": "perp-impact",
+      "agentId": null,
+      "name": "Order Size Impact",
+      "description": "Estimate execution prices and spread costs from your snapshot. Supply bids descending and asks ascending as [price,base quantity], and sizes in base units.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/perp/impact",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/perp-impact",
+      "tags": [
+        "perp",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "book": "Required. See /openapi.json for type and constraints.",
+        "sizes": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "book": {
+          "bids": [
+            [
+              99.99,
+              10
+            ]
+          ],
+          "asks": [
+            [
+              100.01,
+              10
+            ]
+          ]
+        },
+        "sizes": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "id": "perp-persistence",
+      "agentId": null,
+      "name": "Funding Persistence",
+      "description": "Summarize consecutive settled funding in basis points. Supply oldest first with UTC epoch seconds and the expected fixed interval in hours.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/perp/persistence",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/perp-persistence",
+      "tags": [
+        "perp",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "intervalHours": "Required. See /openapi.json for type and constraints.",
+        "periods": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "intervalHours": 8,
+        "periods": [
+          [
+            1797235200,
+            1
+          ],
+          [
+            1797264000,
+            -0.3
+          ],
+          [
+            1797292800,
+            0.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "perp-carry",
+      "agentId": null,
+      "name": "Carry Break-even",
+      "description": "Long spot and short linear perpetual. Supply equal base quantity, both books, per-fill fees in bps, assumed funding per period, periods and total borrow and adverse basis costs in bps of perp notional.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/perp/carry",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/perp-carry",
+      "tags": [
+        "perp",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "spot": "Required. See /openapi.json for type and constraints.",
+        "perp": "Required. See /openapi.json for type and constraints.",
+        "qty": "Required. See /openapi.json for type and constraints.",
+        "spotFeeBps": "Required. See /openapi.json for type and constraints.",
+        "perpFeeBps": "Required. See /openapi.json for type and constraints.",
+        "fundingBps": "Required. See /openapi.json for type and constraints.",
+        "periods": "Required. See /openapi.json for type and constraints.",
+        "borrowBps": "Required. See /openapi.json for type and constraints.",
+        "basisLossBps": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "spot": {
+          "bids": [
+            [
+              99.99,
+              10
+            ]
+          ],
+          "asks": [
+            [
+              100.01,
+              10
+            ]
+          ]
+        },
+        "perp": {
+          "bids": [
+            [
+              100.01,
+              8
+            ]
+          ],
+          "asks": [
+            [
+              100.03,
+              8
+            ]
+          ]
+        },
+        "qty": 2,
+        "spotFeeBps": 4,
+        "perpFeeBps": 2,
+        "fundingBps": 1,
+        "periods": 3,
+        "borrowBps": 0,
+        "basisLossBps": 0
+      }
+    },
+    {
+      "id": "lending-health",
+      "agentId": null,
+      "name": "Loan Health",
+      "description": "Estimate weighted health factor. Supply same-block USD balances and effective liquidation thresholds (%) including any eMode adjustments. No live account query.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/lending/health",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/lending-health",
+      "tags": [
+        "lending",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "block": "Required. See /openapi.json for type and constraints.",
+        "collateral": "Required. See /openapi.json for type and constraints.",
+        "debts": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "block": 22000000,
+        "collateral": [
+          {
+            "asset": "ETH",
+            "usd": 2000,
+            "thresholdPct": 80
+          }
+        ],
+        "debts": [
+          {
+            "asset": "USDC",
+            "usd": 1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "lending-drawdown",
+      "agentId": null,
+      "name": "Collateral Drawdown",
+      "description": "Apply changePct to matching asset across debts and collateral. Supply same-block USD balances and effective liquidation thresholds (%) including any eMode adjustments. No live account query.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/lending/drawdown",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/lending-drawdown",
+      "tags": [
+        "lending",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "block": "Required. See /openapi.json for type and constraints.",
+        "collateral": "Required. See /openapi.json for type and constraints.",
+        "debts": "Required. See /openapi.json for type and constraints.",
+        "asset": "Required. See /openapi.json for type and constraints.",
+        "changePct": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "block": 22000000,
+        "collateral": [
+          {
+            "asset": "ETH",
+            "usd": 2000,
+            "thresholdPct": 80
+          }
+        ],
+        "debts": [
+          {
+            "asset": "USDC",
+            "usd": 1000
+          }
+        ],
+        "asset": "ETH",
+        "changePct": -30
+      }
+    },
+    {
+      "id": "lending-depeg",
+      "agentId": null,
+      "name": "Peg Stress",
+      "description": "Apply changePct to matching asset across debts and collateral. Supply same-block USD balances and effective liquidation thresholds (%) including any eMode adjustments. No live account query.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/lending/depeg",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/lending-depeg",
+      "tags": [
+        "lending",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "block": "Required. See /openapi.json for type and constraints.",
+        "collateral": "Required. See /openapi.json for type and constraints.",
+        "debts": "Required. See /openapi.json for type and constraints.",
+        "asset": "Required. See /openapi.json for type and constraints.",
+        "changePct": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "block": 22000000,
+        "collateral": [
+          {
+            "asset": "ETH",
+            "usd": 2000,
+            "thresholdPct": 80
+          }
+        ],
+        "debts": [
+          {
+            "asset": "USDC",
+            "usd": 1000
+          }
+        ],
+        "asset": "USDC",
+        "changePct": 5
+      }
+    },
+    {
+      "id": "lending-buffer",
+      "agentId": null,
+      "name": "Collateral Buffer",
+      "description": "Estimate deposit or repayment to reach target health, ignoring caps and fees. Supply same-block USD balances and effective liquidation thresholds (%) including any eMode adjustments. No live account query.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/lending/buffer",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/lending-buffer",
+      "tags": [
+        "lending",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "block": "Required. See /openapi.json for type and constraints.",
+        "collateral": "Required. See /openapi.json for type and constraints.",
+        "debts": "Required. See /openapi.json for type and constraints.",
+        "target": "Required. See /openapi.json for type and constraints.",
+        "depositThresholdPct": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "block": 22000000,
+        "collateral": [
+          {
+            "asset": "ETH",
+            "usd": 2000,
+            "thresholdPct": 80
+          }
+        ],
+        "debts": [
+          {
+            "asset": "USDC",
+            "usd": 1000
+          }
+        ],
+        "target": 2,
+        "depositThresholdPct": 80
+      }
+    },
+    {
+      "id": "portfolio-concentration",
+      "agentId": null,
+      "name": "Asset Concentration",
+      "description": "Analyze supplied positive USD holdings across chains. Group by exact labels. Stablecoin flag supplied by caller. No look-through.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/portfolio/concentration",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/portfolio-concentration",
+      "tags": [
+        "portfolio",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "positions": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "positions": [
+          {
+            "asset": "ETH",
+            "protocol": "wallet",
+            "chain": "ethereum",
+            "usd": 3000,
+            "stable": false
+          },
+          {
+            "asset": "USDT",
+            "protocol": "aave",
+            "chain": "base",
+            "usd": 1000,
+            "stable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-stable",
+      "agentId": null,
+      "name": "Stablecoin Exposure",
+      "description": "Analyze supplied positive USD holdings across chains. Group by exact labels. Stablecoin flag supplied by caller. No look-through.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/portfolio/stable",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/portfolio-stable",
+      "tags": [
+        "portfolio",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "positions": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "positions": [
+          {
+            "asset": "ETH",
+            "protocol": "wallet",
+            "chain": "ethereum",
+            "usd": 3000,
+            "stable": false
+          },
+          {
+            "asset": "USDT",
+            "protocol": "aave",
+            "chain": "base",
+            "usd": 1000,
+            "stable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-protocol",
+      "agentId": null,
+      "name": "Protocol Exposure",
+      "description": "Analyze supplied positive USD holdings across chains. Group by exact labels. Stablecoin flag supplied by caller. No look-through.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/portfolio/protocol",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/portfolio-protocol",
+      "tags": [
+        "portfolio",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "positions": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "positions": [
+          {
+            "asset": "ETH",
+            "protocol": "wallet",
+            "chain": "ethereum",
+            "usd": 3000,
+            "stable": false
+          },
+          {
+            "asset": "USDT",
+            "protocol": "aave",
+            "chain": "base",
+            "usd": 1000,
+            "stable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-stress",
+      "agentId": null,
+      "name": "Portfolio Stress",
+      "description": "Analyze supplied positive USD holdings across chains. Group by exact labels. Apply asset shocks in percent. Unspecified assets stay flat.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/portfolio/stress",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/portfolio-stress",
+      "tags": [
+        "portfolio",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "positions": "Required. See /openapi.json for type and constraints.",
+        "shocks": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "positions": [
+          {
+            "asset": "ETH",
+            "protocol": "wallet",
+            "chain": "ethereum",
+            "usd": 3000,
+            "stable": false
+          },
+          {
+            "asset": "USDT",
+            "protocol": "aave",
+            "chain": "base",
+            "usd": 1000,
+            "stable": true
+          }
+        ],
+        "shocks": [
+          {
+            "asset": "ETH",
+            "pct": -20
+          }
+        ]
+      }
+    },
+    {
+      "id": "prediction-rules",
+      "agentId": null,
+      "name": "Resolution Evidence",
+      "description": "Extract matching English or Chinese rule excerpts with keyword heuristics. No external verification or outcome forecast.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/prediction/rules",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/prediction-rules",
+      "tags": [
+        "prediction",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "text": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "text": "Official source: https://example.com/notice by 2027-01-01 12:00 UTC. Otherwise credible reporting may be used."
+      }
+    },
+    {
+      "id": "prediction-ambiguity",
+      "agentId": null,
+      "name": "Rule Ambiguity",
+      "description": "Extract matching English or Chinese rule excerpts with keyword heuristics. No external verification or outcome forecast.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/prediction/ambiguity",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/prediction-ambiguity",
+      "tags": [
+        "prediction",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "text": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "text": "Official source: https://example.com/notice by 2027-01-01 12:00 UTC. Otherwise credible reporting may be used."
+      }
+    },
+    {
+      "id": "prediction-exit",
+      "agentId": null,
+      "name": "Exit Liquidity",
+      "description": "Estimate proceeds from descending [price, shares] bids with a flat fee in bps. Binary contracts priced in (0,1].",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/prediction/exit",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/prediction-exit",
+      "tags": [
+        "prediction",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "bids": "Required. See /openapi.json for type and constraints.",
+        "shares": "Required. See /openapi.json for type and constraints.",
+        "feeBps": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "bids": [
+          [
+            0.6,
+            10
+          ],
+          [
+            0.55,
+            20
+          ]
+        ],
+        "shares": 15,
+        "feeBps": 5
+      }
+    },
+    {
+      "id": "prediction-compare",
+      "agentId": null,
+      "name": "Event Comparison",
+      "description": "Compare two caller-selected binary events. Compare price points and rule evidence without assuming equivalence.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/prediction/compare",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/prediction-compare",
+      "tags": [
+        "prediction",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "a": "Required. See /openapi.json for type and constraints.",
+        "b": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "a": {
+          "text": "Official source: https://example.com/notice by 2027-01-01 12:00 UTC. Otherwise credible reporting may be used.",
+          "price": 0.6
+        },
+        "b": {
+          "text": "By 2027-01-02 12:00 UTC per official source.",
+          "price": 0.55
+        }
+      }
+    },
+    {
+      "id": "settlement-receipt",
+      "agentId": null,
+      "name": "Transaction Receipt",
+      "description": "Read a mined EVM receipt and confirmation count. Missing receipts return 503 without payment. Does not establish delivery.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/settlement/receipt",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/settlement-receipt",
+      "tags": [
+        "settlement",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "chain": "Required. See /openapi.json for type and constraints.",
+        "hash": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "chain": "xlayer",
+        "hash": "0x69357eb720e8bf7545f0af8cb534b3921ebb323deded21ebea48cc9ea8adbea7"
+      }
+    },
+    {
+      "id": "settlement-transfer",
+      "agentId": null,
+      "name": "Token Transfer Match",
+      "description": "Compare ERC20 Transfer logs with exact contract, recipient and atomic amount. No proof of order attribution or token legitimacy.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/settlement/transfer",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/settlement-transfer",
+      "tags": [
+        "settlement",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "chain": "Required. See /openapi.json for type and constraints.",
+        "hash": "Required. See /openapi.json for type and constraints.",
+        "token": "Required. See /openapi.json for type and constraints.",
+        "recipient": "Required. See /openapi.json for type and constraints.",
+        "amount": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "chain": "xlayer",
+        "hash": "0x69357eb720e8bf7545f0af8cb534b3921ebb323deded21ebea48cc9ea8adbea7",
+        "token": "0x779ded0c9e1022225f8e0630b35a9b54be713736",
+        "recipient": "0x9Da1F5318A45048A41B851385256B698AeA11fca",
+        "amount": "10000"
+      }
+    },
+    {
+      "id": "settlement-timeout",
+      "agentId": null,
+      "name": "Timeout Reconciliation",
+      "description": "Check a delayed transaction against a requested confirmation count. Unknown hash returns 503 before payment. Never automatically rebroadcast.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/settlement/timeout",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/settlement-timeout",
+      "tags": [
+        "settlement",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "chain": "Required. See /openapi.json for type and constraints.",
+        "hash": "Required. See /openapi.json for type and constraints.",
+        "minConfirmations": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "chain": "xlayer",
+        "hash": "0x69357eb720e8bf7545f0af8cb534b3921ebb323deded21ebea48cc9ea8adbea7",
+        "minConfirmations": 12
       }
     }
   ]

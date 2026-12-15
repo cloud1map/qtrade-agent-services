@@ -8,6 +8,21 @@ Use QTrade when your trading agent needs structured evidence before signing a tr
 
 This repository publishes **client examples and documentation under MIT**. The hosted analysis backend and scoring implementation remain proprietary. The MIT license does not provide free access to the hosted service or grant rights to its backend.
 
+## Discover 38 hosted APIs
+
+[18 new calculators and receipt checks](docs/additional.md) complement the 20 OKX services below. Only assigned IDs indicate marketplace registration. New analytics use caller-provided snapshots. The settlement tools read public chain data.
+
+[OpenAPI](https://api.qtrade.top/openapi.json) · [x402 resources](https://api.qtrade.top/.well-known/x402) · [ClawHub skill source](skills/qtrade-services/SKILL.md)
+
+Connect a Streamable HTTP MCP client to `https://api.qtrade.top/mcp`. Call `list_services`, then `describe_service` with `{"id":"perp-carry"}`. These free tools provide schemas, examples and reference prices only.
+
+~~~sh
+python examples/python/client.py perp-carry --docs
+python examples/python/client.py perp-carry
+~~~
+
+The second command requests an unsigned quote. Inspect the full schema in OpenAPI before using your own snapshot. A bare POST without a content type can return a discovery quote only. Send valid JSON before considering payment.
+
 ## Three service families
 
 | Agent on OKX.AI | What it helps you do | APIs | Reference price per call |

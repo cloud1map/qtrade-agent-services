@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "top.qtrade.api/services",
+  "description": "Discover QTrade crypto analytics, request schemas and example inputs without signing or paying.",
+  "version": "2.0.0",
+  "repository": {
+    "url": "https://github.com/cloud1map/qtrade-agent-services",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.qtrade.top/mcp"
+    }
+  ]
+}

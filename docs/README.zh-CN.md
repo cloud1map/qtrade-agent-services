@@ -1,8 +1,16 @@
 # QTrade：给 AI Agent 使用的风险、行情与 DeFi 分析接口
 
-[English](../README.md) · [完整接口与参数](services.md) · [收费和错误处理](integration.md) · [机器可读目录](../catalog.json)
+[English](../README.md) · [原有 20 项接口与参数](services.md) · [收费和错误处理](integration.md) · [机器可读目录](../catalog.json)
 
 这个项目让开发者和 AI Agent 能找到、理解并调用 QTrade 的线上服务。公开的是接入文档和示例代码，采用 MIT 许可证；后台实现和内部评分规则保持闭源。调用收费服务仍需按次支付。
+
+## 现有 38 个线上接口
+
+[新增 18 项的示例与计算结果](additional.md)涵盖合约成本、借贷压力、支付核验、事件规则和组合风险。计算使用调用方提供的快照，支付核验读取公开链上记录。下方三个已上架 Agent 共 20 项，新接口的 OKX 上架状态另计。
+
+[OpenAPI 文档](https://api.qtrade.top/openapi.json) · [自动发现目录](https://api.qtrade.top/.well-known/x402) · [Skill 源码](../skills/qtrade-services/SKILL.md)
+
+支持 Streamable HTTP 的 MCP 客户端可连接 `https://api.qtrade.top/mcp`。先调用 `list_services`，再用 `{"id":"perp-carry"}` 调用 `describe_service`。两个工具只读且免费。执行 `python examples/python/client.py perp-carry` 可以查看未签名的报价。
 
 ## 三个 Agent 各有什么用
 
