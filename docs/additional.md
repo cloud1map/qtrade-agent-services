@@ -1,6 +1,6 @@
 # 18 additional hosted APIs
 
-The existing 20 services have OKX IDs. These new REST endpoints are hosted directly. Marketplace registration is separate. All examples are unsigned. Example results below use caller-provided scenarios. They do not predict returns. Settlement queries use a historical public EVM transaction.
+The existing 20 services have OKX IDs. These new REST endpoints are hosted directly. OKX listing review was pending on 2026-12-15 for Perp Costs #16514, Lending Stress #16515, Settlement Check #16516, Event Intelligence #16517 and Agent Portfolio #16518. Registration does not imply approval. All examples are unsigned. Example results below use caller-provided scenarios. They do not predict returns. Settlement queries use a historical public EVM transaction.
 
 ## Order Size Impact
 

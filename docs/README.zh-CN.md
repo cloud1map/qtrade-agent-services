@@ -6,7 +6,7 @@
 
 ## 现有 38 个线上接口
 
-[新增 18 项的示例与计算结果](additional.md)涵盖合约成本、借贷压力、支付核验、事件规则和组合风险。计算使用调用方提供的快照，支付核验读取公开链上记录。下方三个已上架 Agent 共 20 项，新接口的 OKX 上架状态另计。
+[新增 18 项的示例与计算结果](additional.md)涵盖合约成本、借贷压力、支付核验、事件规则和组合风险。计算使用调用方提供的快照，支付核验读取公开链上记录。下方三个已上架 Agent 共 20 项，截至 2026-12-15，另有 5 个新 Agent（#16514 至 #16518）均在审核中，可直接使用 REST 接口。
 
 [OpenAPI 文档](https://api.qtrade.top/openapi.json) · [自动发现目录](https://api.qtrade.top/.well-known/x402) · [Skill 源码](../skills/qtrade-services/SKILL.md)
 

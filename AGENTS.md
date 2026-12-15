@@ -2,7 +2,7 @@
 
 This repository contains client examples and public documentation for hosted QTrade REST APIs. Backend implementations are not included.
 
-Use [OpenAPI](https://api.qtrade.top/openapi.json) for all 38 schemas and [additional examples](docs/additional.md) for 18 direct APIs. A null agentId indicates no assigned OKX listing in this snapshot. For free MCP discovery use list_services and describe_service at https://api.qtrade.top/mcp. Keep signed payments out of MCP.
+Use [OpenAPI](https://api.qtrade.top/openapi.json) for all 38 schemas and [additional examples](docs/additional.md) for 18 direct APIs. An agentId is a registration ID. Check live approval before assuming marketplace availability. For free MCP discovery use list_services and describe_service at https://api.qtrade.top/mcp. Keep signed payments out of MCP.
 
 ## Discover and choose
 

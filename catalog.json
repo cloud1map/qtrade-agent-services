@@ -529,7 +529,7 @@
     },
     {
       "id": "perp-impact",
-      "agentId": null,
+      "agentId": "16514",
       "name": "Order Size Impact",
       "description": "Estimate execution prices and spread costs from your snapshot. Supply bids descending and asks ascending as [price,base quantity], and sizes in base units.",
       "method": "POST",
@@ -563,11 +563,12 @@
           1,
           5
         ]
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "perp-persistence",
-      "agentId": null,
+      "agentId": "16514",
       "name": "Funding Persistence",
       "description": "Summarize consecutive settled funding in basis points. Supply oldest first with UTC epoch seconds and the expected fixed interval in hours.",
       "method": "POST",
@@ -598,11 +599,12 @@
             0.6
           ]
         ]
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "perp-carry",
-      "agentId": null,
+      "agentId": "16514",
       "name": "Carry Break-even",
       "description": "Long spot and short linear perpetual. Supply equal base quantity, both books, per-fill fees in bps, assumed funding per period, periods and total borrow and adverse basis costs in bps of perp notional.",
       "method": "POST",
@@ -660,11 +662,12 @@
         "periods": 3,
         "borrowBps": 0,
         "basisLossBps": 0
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "lending-health",
-      "agentId": null,
+      "agentId": "16515",
       "name": "Loan Health",
       "description": "Estimate weighted health factor. Supply same-block USD balances and effective liquidation thresholds (%) including any eMode adjustments. No live account query.",
       "method": "POST",
@@ -695,11 +698,12 @@
             "usd": 1000
           }
         ]
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "lending-drawdown",
-      "agentId": null,
+      "agentId": "16515",
       "name": "Collateral Drawdown",
       "description": "Apply changePct to matching asset across debts and collateral. Supply same-block USD balances and effective liquidation thresholds (%) including any eMode adjustments. No live account query.",
       "method": "POST",
@@ -734,11 +738,12 @@
         ],
         "asset": "ETH",
         "changePct": -30
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "lending-depeg",
-      "agentId": null,
+      "agentId": "16515",
       "name": "Peg Stress",
       "description": "Apply changePct to matching asset across debts and collateral. Supply same-block USD balances and effective liquidation thresholds (%) including any eMode adjustments. No live account query.",
       "method": "POST",
@@ -773,11 +778,12 @@
         ],
         "asset": "USDC",
         "changePct": 5
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "lending-buffer",
-      "agentId": null,
+      "agentId": "16515",
       "name": "Collateral Buffer",
       "description": "Estimate deposit or repayment to reach target health, ignoring caps and fees. Supply same-block USD balances and effective liquidation thresholds (%) including any eMode adjustments. No live account query.",
       "method": "POST",
@@ -812,11 +818,12 @@
         ],
         "target": 2,
         "depositThresholdPct": 80
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "portfolio-concentration",
-      "agentId": null,
+      "agentId": "16518",
       "name": "Asset Concentration",
       "description": "Analyze supplied positive USD holdings across chains. Group by exact labels. Stablecoin flag supplied by caller. No look-through.",
       "method": "POST",
@@ -847,11 +854,12 @@
             "stable": true
           }
         ]
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "portfolio-stable",
-      "agentId": null,
+      "agentId": "16518",
       "name": "Stablecoin Exposure",
       "description": "Analyze supplied positive USD holdings across chains. Group by exact labels. Stablecoin flag supplied by caller. No look-through.",
       "method": "POST",
@@ -882,11 +890,12 @@
             "stable": true
           }
         ]
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "portfolio-protocol",
-      "agentId": null,
+      "agentId": "16518",
       "name": "Protocol Exposure",
       "description": "Analyze supplied positive USD holdings across chains. Group by exact labels. Stablecoin flag supplied by caller. No look-through.",
       "method": "POST",
@@ -917,11 +926,12 @@
             "stable": true
           }
         ]
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "portfolio-stress",
-      "agentId": null,
+      "agentId": "16518",
       "name": "Portfolio Stress",
       "description": "Analyze supplied positive USD holdings across chains. Group by exact labels. Apply asset shocks in percent. Unspecified assets stay flat.",
       "method": "POST",
@@ -959,11 +969,12 @@
             "pct": -20
           }
         ]
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "prediction-rules",
-      "agentId": null,
+      "agentId": "16517",
       "name": "Resolution Evidence",
       "description": "Extract matching English or Chinese rule excerpts with keyword heuristics. No external verification or outcome forecast.",
       "method": "POST",
@@ -979,11 +990,12 @@
       },
       "exampleBody": {
         "text": "Official source: https://example.com/notice by 2027-01-01 12:00 UTC. Otherwise credible reporting may be used."
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "prediction-ambiguity",
-      "agentId": null,
+      "agentId": "16517",
       "name": "Rule Ambiguity",
       "description": "Extract matching English or Chinese rule excerpts with keyword heuristics. No external verification or outcome forecast.",
       "method": "POST",
@@ -999,11 +1011,12 @@
       },
       "exampleBody": {
         "text": "Official source: https://example.com/notice by 2027-01-01 12:00 UTC. Otherwise credible reporting may be used."
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "prediction-exit",
-      "agentId": null,
+      "agentId": "16517",
       "name": "Exit Liquidity",
       "description": "Estimate proceeds from descending [price, shares] bids with a flat fee in bps. Binary contracts priced in (0,1].",
       "method": "POST",
@@ -1032,11 +1045,12 @@
         ],
         "shares": 15,
         "feeBps": 5
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "prediction-compare",
-      "agentId": null,
+      "agentId": "16517",
       "name": "Event Comparison",
       "description": "Compare two caller-selected binary events. Compare price points and rule evidence without assuming equivalence.",
       "method": "POST",
@@ -1060,11 +1074,12 @@
           "text": "By 2027-01-02 12:00 UTC per official source.",
           "price": 0.55
         }
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "settlement-receipt",
-      "agentId": null,
+      "agentId": "16516",
       "name": "Transaction Receipt",
       "description": "Read a mined EVM receipt and confirmation count. Missing receipts return 503 without payment. Does not establish delivery.",
       "method": "POST",
@@ -1082,11 +1097,12 @@
       "exampleBody": {
         "chain": "xlayer",
         "hash": "0x69357eb720e8bf7545f0af8cb534b3921ebb323deded21ebea48cc9ea8adbea7"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "settlement-transfer",
-      "agentId": null,
+      "agentId": "16516",
       "name": "Token Transfer Match",
       "description": "Compare ERC20 Transfer logs with exact contract, recipient and atomic amount. No proof of order attribution or token legitimacy.",
       "method": "POST",
@@ -1110,11 +1126,12 @@
         "token": "0x779ded0c9e1022225f8e0630b35a9b54be713736",
         "recipient": "0x9Da1F5318A45048A41B851385256B698AeA11fca",
         "amount": "10000"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "settlement-timeout",
-      "agentId": null,
+      "agentId": "16516",
       "name": "Timeout Reconciliation",
       "description": "Check a delayed transaction against a requested confirmation count. Unknown hash returns 503 before payment. Never automatically rebroadcast.",
       "method": "POST",
@@ -1134,7 +1151,8 @@
         "chain": "xlayer",
         "hash": "0x69357eb720e8bf7545f0af8cb534b3921ebb323deded21ebea48cc9ea8adbea7",
         "minConfirmations": 12
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     }
   ]
 }

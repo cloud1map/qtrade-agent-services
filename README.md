@@ -10,7 +10,7 @@ This repository publishes **client examples and documentation under MIT**. The h
 
 ## Discover 38 hosted APIs
 
-[18 new calculators and receipt checks](docs/additional.md) complement the 20 OKX services below. Only assigned IDs indicate marketplace registration. New analytics use caller-provided snapshots. The settlement tools read public chain data.
+[18 new calculators and receipt checks](docs/additional.md) complement the 20 OKX services below. The 18 new APIs are available directly. OKX review is pending for five new agents as of 2026-12-15. An ID alone does not indicate listing approval. New analytics use caller-provided snapshots. The settlement tools read public chain data.
 
 [OpenAPI](https://api.qtrade.top/openapi.json) · [x402 resources](https://api.qtrade.top/.well-known/x402) · [ClawHub skill source](skills/qtrade-services/SKILL.md)
 
