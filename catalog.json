@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-15",
+  "verifiedAt": "2026-12-20",
   "baseUrl": "https://api.qtrade.top",
   "payment": {
     "protocol": "x402",
@@ -42,7 +42,8 @@
         "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "data": "0x",
         "value": "0"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "approval-exposure",
@@ -77,7 +78,8 @@
           }
         ],
         "nftOperators": []
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "address-trust",
@@ -102,7 +104,8 @@
       "exampleBody": {
         "chain": "ethereum",
         "address": "0x0000000000000000000000000000000000000001"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "token-tradeability",
@@ -127,7 +130,8 @@
       "exampleBody": {
         "chain": "ethereum",
         "token": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "agent-counterparty",
@@ -160,7 +164,8 @@
         "serviceCount": 6,
         "minPrice": "0.01",
         "listed": true
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "url-drain-risk",
@@ -184,7 +189,8 @@
       "exampleBody": {
         "url": "https://example.com",
         "expectedDomain": "example.com"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "defi-protocol-health",
@@ -207,7 +213,8 @@
       },
       "exampleBody": {
         "protocol": "aave"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "defi-yield-pool-risk",
@@ -236,7 +243,8 @@
         "token": "USDC",
         "minApy": 2,
         "risk": "low"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "defi-stablecoin-peg",
@@ -259,7 +267,8 @@
       },
       "exampleBody": {
         "symbol": "USDC"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "defi-chain-momentum",
@@ -282,7 +291,8 @@
       },
       "exampleBody": {
         "chain": "Base"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "defi-protocol-revenue",
@@ -305,7 +315,8 @@
       },
       "exampleBody": {
         "protocol": "uniswap"
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "defi-opportunity-rank",
@@ -333,7 +344,8 @@
         "risk": "low",
         "token": "USDC",
         "minTvlUsd": 10000000
-      }
+      },
+      "listingStatusAtVerification": "Listed"
     },
     {
       "id": "market-funding-stress",
@@ -356,7 +368,8 @@
       },
       "exampleBody": {
         "symbol": "BTC"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "market-open-interest-anomaly",
@@ -379,7 +392,8 @@
       },
       "exampleBody": {
         "symbol": "BTC"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "market-long-short-crowding",
@@ -404,7 +418,8 @@
       "exampleBody": {
         "symbol": "BTC",
         "period": "5m"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "market-liquidation-risk",
@@ -427,7 +442,8 @@
       },
       "exampleBody": {
         "symbol": "BTC"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "market-volatility-regime",
@@ -452,7 +468,8 @@
       "exampleBody": {
         "symbol": "BTC",
         "interval": "1h"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "market-cex-price-divergence",
@@ -475,7 +492,8 @@
       },
       "exampleBody": {
         "symbol": "BTC"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "market-trend-strength",
@@ -500,7 +518,8 @@
       "exampleBody": {
         "symbol": "BTC",
         "interval": "1h"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "market-breakout-fakeout",
@@ -525,7 +544,8 @@
       "exampleBody": {
         "symbol": "BTC",
         "interval": "1h"
-      }
+      },
+      "listingStatusAtVerification": "Listing under review"
     },
     {
       "id": "perp-impact",
@@ -1151,6 +1171,136 @@
         "chain": "xlayer",
         "hash": "0x69357eb720e8bf7545f0af8cb534b3921ebb323deded21ebea48cc9ea8adbea7",
         "minConfirmations": 12
+      },
+      "listingStatusAtVerification": "Listing under review"
+    },
+    {
+      "id": "gap-reference",
+      "agentId": "16545",
+      "name": "Event Probability Gap",
+      "description": "Compare a prediction midpoint with a supplied model probability. Provide asOf, prediction and reference with matching event, rules, expiry and currency. Use basis points.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/gap/reference",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/gap-reference",
+      "tags": [
+        "gap",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "asOf": "Required. See /openapi.json for type and constraints.",
+        "prediction": "Required. See /openapi.json for type and constraints.",
+        "reference": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "asOf": "2030-06-01T11:00:10Z",
+        "prediction": {
+          "event": "DEMO-rate-above-3",
+          "rules": "demo-fixing-v1",
+          "currency": "USD",
+          "expiry": "2030-06-01T12:00:00Z",
+          "observed": "2030-06-01T11:00:00Z",
+          "bidBps": 4500,
+          "askBps": 4600,
+          "costBps": 35
+        },
+        "reference": {
+          "event": "DEMO-rate-above-3",
+          "rules": "demo-fixing-v1",
+          "currency": "USD",
+          "expiry": "2030-06-01T12:00:00Z",
+          "observed": "2030-06-01T11:00:00Z",
+          "kind": "implied_probability",
+          "probabilityBps": 5700
+        }
+      },
+      "listingStatusAtVerification": "Listing under review"
+    },
+    {
+      "id": "gap-net",
+      "agentId": "16545",
+      "name": "Binary Net Spread",
+      "description": "Calculate both directions after costs for matched binary payouts. Provide asOf, prediction and reference books with bidBps, askBps and costBps per unit payout.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/gap/net",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/gap-net",
+      "tags": [
+        "gap",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "asOf": "Required. See /openapi.json for type and constraints.",
+        "prediction": "Required. See /openapi.json for type and constraints.",
+        "reference": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "asOf": "2030-06-01T11:00:10Z",
+        "prediction": {
+          "event": "DEMO-rate-above-3",
+          "rules": "demo-fixing-v1",
+          "currency": "USD",
+          "expiry": "2030-06-01T12:00:00Z",
+          "observed": "2030-06-01T11:00:00Z",
+          "bidBps": 4500,
+          "askBps": 4600,
+          "costBps": 35
+        },
+        "reference": {
+          "event": "DEMO-rate-above-3",
+          "rules": "demo-fixing-v1",
+          "currency": "USD",
+          "expiry": "2030-06-01T12:00:00Z",
+          "observed": "2030-06-01T11:00:00Z",
+          "bidBps": 4800,
+          "askBps": 4900,
+          "costBps": 25,
+          "kind": "binary_book"
+        }
+      },
+      "listingStatusAtVerification": "Listing under review"
+    },
+    {
+      "id": "quote-watch",
+      "agentId": "16546",
+      "name": "Payment Terms Check",
+      "description": "Compare an EVM x402 quote to expected terms. Provide expected and observed public terms only, including network, token, recipient and atomic amount. Never send signatures.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/quote/watch",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/quote-watch",
+      "tags": [
+        "quote",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "expected": "Required. See /openapi.json for type and constraints.",
+        "observed": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "expected": {
+          "endpoint": "https://example.org/demo",
+          "scheme": "exact",
+          "network": "eip155:196",
+          "amount": "10000",
+          "asset": "0x1111111111111111111111111111111111111111",
+          "payTo": "0x2222222222222222222222222222222222222222"
+        },
+        "observed": {
+          "x402Version": 2,
+          "resource": {
+            "url": "https://example.org/demo"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:196",
+              "amount": "10000",
+              "asset": "0x1111111111111111111111111111111111111111",
+              "payTo": "0x3333333333333333333333333333333333333333"
+            }
+          ]
+        }
       },
       "listingStatusAtVerification": "Listing under review"
     }

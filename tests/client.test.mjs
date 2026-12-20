@@ -73,9 +73,9 @@ test('HTTP request forbids redirects with an authorization', async () => {
   finally { globalThis.fetch = oldFetch; }
 });
 
-test('38 unique routes are HTTPS REST and have documented sample bodies', () => {
-  assert.equal(catalog.services.length, 38);
-  assert.equal(new Set(catalog.services.map(s => s.id)).size, 38);
+test('41 unique routes are HTTPS REST and have documented sample bodies', () => {
+  assert.equal(catalog.services.length, 41);
+  assert.equal(new Set(catalog.services.map(s => s.id)).size, 41);
   for (const s of catalog.services) {
     assert.ok(s.endpoint.startsWith('https://api.qtrade.top/okx/'));
     assert.equal(s.method, 'POST');

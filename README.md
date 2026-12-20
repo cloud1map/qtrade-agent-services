@@ -1,6 +1,6 @@
 # QTrade Agent Services
 
-[Browse 38 APIs and try unsigned quotes](https://api.qtrade.top/) · [Integration guide](https://api.qtrade.top/guide/) · [llms.txt](https://api.qtrade.top/llms.txt)
+[Browse 41 APIs and try unsigned quotes](https://api.qtrade.top/) · [Integration guide](https://api.qtrade.top/guide/) · [llms.txt](https://api.qtrade.top/llms.txt)
 
 **Crypto risk checks, market signals and DeFi analysis for AI agents — REST APIs with x402 pay-per-call on X Layer.**
 
@@ -10,9 +10,11 @@ Use QTrade when your trading agent needs structured evidence before signing a tr
 
 This repository publishes **client examples and documentation under MIT**. The hosted analysis backend and scoring implementation remain proprietary. The MIT license does not provide free access to the hosted service or grant rights to its backend.
 
-## Discover 38 hosted APIs
+## Discover 41 hosted APIs
 
-[18 new calculators and receipt checks](docs/additional.md) complement the 20 OKX services below. The 18 new APIs are available directly. OKX review is pending for five new agents as of 2026-12-15. An ID alone does not indicate listing approval. New analytics use caller-provided snapshots. The settlement tools read public chain data.
+[Event probability gap](https://agents.qtrade.top/api/gap-reference/), [net spread](https://agents.qtrade.top/api/gap-net/) and [payment terms check](https://agents.qtrade.top/api/quote-watch/) are available directly. Use caller-supplied snapshots, never payment signatures. No marketplace login is needed for unsigned quotes.
+
+[18 new calculators and receipt checks](docs/additional.md) complement the 20 OKX services below. The 18 new APIs are available directly. On 2026-12-20, Guard and DeFi Intelligence were listed. Market Pulse and #16514–16518, #16545 (Event Gap) and #16546 (Quote Watch) were under review. An ID alone does not indicate listing approval. New analytics use caller-provided snapshots. The settlement tools read public chain data.
 
 [OpenAPI](https://api.qtrade.top/openapi.json) · [x402 resources](https://api.qtrade.top/.well-known/x402) · [ClawHub skill source](skills/qtrade-services/SKILL.md)
 
