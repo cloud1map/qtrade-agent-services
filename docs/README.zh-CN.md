@@ -2,6 +2,8 @@
 
 [浏览全部 41 个接口，免费试报价](https://api.qtrade.top/zh/) · [接入指南](https://api.qtrade.top/zh/guide/) · [给 Agent 的索引](https://api.qtrade.top/llms.txt)
 
+[Base USDC 接口](https://api.qtrade.top/base/openapi.json) · [交易冲击请求示例](https://api.qtrade.top/base/perp-impact) · [Base 接入说明](base.md)。仅在用户指定 Base 时选择该网络。不要将 X Layer 的支付签名用于 Base。
+
 [English](../README.md) · [原有 20 项接口与参数](services.md) · [收费和错误处理](integration.md) · [机器可读目录](../catalog.json)
 
 这个项目让开发者和 AI Agent 能找到、理解并调用 QTrade 的线上服务。公开的是接入文档和示例代码，采用 MIT 许可证；后台实现和内部评分规则保持闭源。调用收费服务仍需按次支付。

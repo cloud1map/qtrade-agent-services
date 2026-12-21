@@ -12,6 +12,10 @@ Use [OpenAPI](https://api.qtrade.top/openapi.json) for all 41 schemas and [addit
 - DeFi Intelligence #5570: protocol health, yield pools, stablecoin peg, chain momentum, revenue signals, opportunities.
 - Fetch live free schema docs before assembling a changed input. `--docs` and `--list` never pay.
 
+## Base USDC
+
+For explicit Base requests see [Base guide](docs/base.md). The following signing instructions apply only to X Layer.
+
 ## Call correctly
 
 Use REST POST with a plain JSON object. Do not send `tools/call`, `jsonrpc`, `method` or nested `params` as an MCP envelope. The analysis chain in the request is independent of the X Layer settlement network.
