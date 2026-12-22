@@ -1303,6 +1303,130 @@
         }
       },
       "listingStatusAtVerification": "Listing under review"
+    },
+    {
+      "id": "budget-plan",
+      "agentId": "16552",
+      "name": "Batch Cost Planner",
+      "description": "Estimate affordable calls and shortfalls for one repeated quote. Send expected and observed terms, calls, perCall, feeCeiling, priorAttempt, day and task totals in atomic units.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/budget/plan",
+      "referencePriceUsd": "0.01",
+      "docsUrl": "https://api.qtrade.top/free/schema/budget-plan",
+      "tags": [
+        "budget",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "expected": "Required. See /openapi.json for type and constraints.",
+        "observed": "Required. See /openapi.json for type and constraints.",
+        "calls": "Required. See /openapi.json for type and constraints.",
+        "perCall": "Required. See /openapi.json for type and constraints.",
+        "feeCeiling": "Required. See /openapi.json for type and constraints.",
+        "priorAttempt": "Required. See /openapi.json for type and constraints.",
+        "day": "Required. See /openapi.json for type and constraints.",
+        "task": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "expected": {
+          "endpoint": "https://example.org/demo",
+          "scheme": "exact",
+          "network": "eip155:196",
+          "amount": "10000",
+          "asset": "0x1111111111111111111111111111111111111111",
+          "payTo": "0x2222222222222222222222222222222222222222"
+        },
+        "observed": {
+          "x402Version": 2,
+          "resource": {
+            "url": "https://example.org/demo"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:196",
+              "amount": "10000",
+              "asset": "0x1111111111111111111111111111111111111111",
+              "payTo": "0x2222222222222222222222222222222222222222"
+            }
+          ]
+        },
+        "calls": 10,
+        "perCall": "15000",
+        "feeCeiling": "0",
+        "priorAttempt": "new",
+        "day": {
+          "limit": "200000",
+          "settled": "90000",
+          "pending": "40000"
+        },
+        "task": {
+          "limit": "100000",
+          "settled": "0",
+          "pending": "0"
+        }
+      },
+      "listingStatusAtVerification": "Listing under review"
+    },
+    {
+      "id": "budget-audit",
+      "agentId": "16552",
+      "name": "Agent Spending Audit",
+      "description": "Find bursts, repeat exposure and unresolved payments for one asset and task. Provide asOfMs, limit, maxCallsPerMinute and up to 100 anonymous attempt snapshots.",
+      "method": "POST",
+      "endpoint": "https://api.qtrade.top/okx/budget/audit",
+      "referencePriceUsd": "0.02",
+      "docsUrl": "https://api.qtrade.top/free/schema/budget-audit",
+      "tags": [
+        "budget",
+        "x402"
+      ],
+      "requestBodyFields": {
+        "asOfMs": "Required. See /openapi.json for type and constraints.",
+        "limit": "Required. See /openapi.json for type and constraints.",
+        "maxCallsPerMinute": "Required. See /openapi.json for type and constraints.",
+        "entries": "Required. See /openapi.json for type and constraints."
+      },
+      "exampleBody": {
+        "asOfMs": 1800000000000,
+        "limit": "30000",
+        "maxCallsPerMinute": 2,
+        "entries": [
+          {
+            "attempt": "request-0",
+            "intent": "order-A",
+            "agent": "bot-A",
+            "atMs": 1799999950000,
+            "amount": "10000",
+            "state": "unknown"
+          },
+          {
+            "attempt": "request-1",
+            "intent": "order-A",
+            "agent": "bot-B",
+            "atMs": 1799999960000,
+            "amount": "10000",
+            "state": "settled"
+          },
+          {
+            "attempt": "request-2",
+            "intent": "order-2",
+            "agent": "bot-B",
+            "atMs": 1799999970000,
+            "amount": "10000",
+            "state": "failed"
+          },
+          {
+            "attempt": "request-3",
+            "intent": "order-3",
+            "agent": "bot-B",
+            "atMs": 1799999980000,
+            "amount": "10000",
+            "state": "pending"
+          }
+        ]
+      },
+      "listingStatusAtVerification": "Listing under review"
     }
   ]
 }

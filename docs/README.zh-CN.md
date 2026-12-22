@@ -1,6 +1,6 @@
 # QTrade：给 AI Agent 使用的风险、行情与 DeFi 分析接口
 
-[浏览全部 41 个接口，免费试报价](https://api.qtrade.top/zh/) · [接入指南](https://api.qtrade.top/zh/guide/) · [给 Agent 的索引](https://api.qtrade.top/llms.txt)
+[浏览全部 43 个接口，免费试报价](https://api.qtrade.top/zh/) · [接入指南](https://api.qtrade.top/zh/guide/) · [给 Agent 的索引](https://api.qtrade.top/llms.txt)
 
 [Base USDC 接口](https://api.qtrade.top/base/openapi.json) · [交易冲击请求示例](https://api.qtrade.top/base/perp-impact) · [Base 接入说明](base.md)。仅在用户指定 Base 时选择该网络。不要将 X Layer 的支付签名用于 Base。
 
@@ -8,7 +8,7 @@
 
 这个项目让开发者和 AI Agent 能找到、理解并调用 QTrade 的线上服务。公开的是接入文档和示例代码，采用 MIT 许可证；后台实现和内部评分规则保持闭源。调用收费服务仍需按次支付。
 
-## 现有 41 个线上接口
+## 现有 43 个线上接口
 
 [事件概率差](https://agents.qtrade.top/zh/api/gap-reference/)、[双边扣费价差](https://agents.qtrade.top/zh/api/gap-net/) 和 [收款条款核对](https://agents.qtrade.top/zh/api/quote-watch/) 可直接调用。以用户提供的快照计算，免登录查看报价。收款核对只接收公开报价摘要，请勿提交签名。
 
@@ -26,7 +26,9 @@
 | **QTrade Market Pulse #5578** | 研究资金费率、持仓量、多空拥挤、波动、跨交易所价差、趋势和突破质量 | 8 | $0.01～$0.03 |
 | **QTrade DeFi Intelligence #5570** | 比较协议健康度、收益池、稳定币锚定、链上动量及协议费用/收入信号 | 6 | $0.01～$0.03 |
 
-2026-12-20 核对时，Guard 和 DeFi Intelligence 已上架。Market Pulse、#16514 至 #16518、Event Gap #16545 及 Quote Watch #16546 均在审核中。前往 [OKX.AI](https://www.okx.ai/) 按名称或 ID 查找，当前状态以平台为准。QTrade 是独立服务提供方。
+
+
+[批量成本规划](https://agents.qtrade.top/zh/api/budget-plan/) 和 [机器人消费审计](https://agents.qtrade.top/zh/api/budget-audit/) 已提供 X Layer 与 Base 报价。请使用单个任务和币种的匿名快照，不要上传密钥或签名。Budget Guard #16552 已于 2026-12-22 提交 OKX 审核，上架情况以平台实时状态为准。
 
 ## 先免费看看怎么接
 

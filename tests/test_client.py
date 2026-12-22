@@ -89,10 +89,10 @@ class PaymentContract(unittest.TestCase):
     def test_redirect_does_not_forward_authorization(self):
         self.assertIsNone(client.NoRedirect().redirect_request(None, None, 302, '', {}, 'https://example.com'))
 
-    def test_catalog_has_41_unique_rest_routes_and_examples(self):
+    def test_catalog_has_43_unique_rest_routes_and_examples(self):
         services = client.CATALOG['services']
-        self.assertEqual(len(services), 41)
-        self.assertEqual(len({s['id'] for s in services}), 41)
+        self.assertEqual(len(services), 43)
+        self.assertEqual(len({s['id'] for s in services}), 43)
         for s in services:
             self.assertTrue(s['endpoint'].startswith('https://api.qtrade.top/okx/'))
             self.assertEqual(s['method'], 'POST')
