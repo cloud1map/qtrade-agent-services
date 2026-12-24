@@ -1,5 +1,7 @@
 # QTrade Agent Services
 
+[MCP vs REST troubleshooting and offline receipt checks](docs/receipt.md)
+
 [Browse 43 APIs and try unsigned quotes](https://api.qtrade.top/) · [Integration guide](https://api.qtrade.top/guide/) · [llms.txt](https://api.qtrade.top/llms.txt)
 
 **Crypto risk checks, market signals and DeFi analysis for AI agents — REST APIs with x402 pay-per-call on X Layer and Base.**
