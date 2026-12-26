@@ -10,6 +10,23 @@ For discovery, POST JSON-RPC to `https://api.qtrade.top/mcp` with `Content-Type:
 
 For analysis, POST the top-level exampleBody from catalog.json to the matching REST endpoint. For example, use the body for gap-reference at `/okx/gap/reference` without a JSON-RPC wrapper. After an unsigned 400, compare details and help.exampleBody with the intended inputs. Preserve the buyer's values. A 402 is a quote. Stop before signing.
 
+## Convert a misplaced tools/call locally
+
+From the repository root run `node --input-type=module` with the following JavaScript on standard input. This example simulates a caller that mistakenly wrapped a REST analysis in JSON-RPC. These two analysis names are not MCP discovery tools.
+
+```js
+import {readFileSync} from 'node:fs';
+import {prepareRest} from './examples/javascript/prepare-rest.mjs';
+const catalog = JSON.parse(readFileSync('catalog.json','utf8'));
+for (const name of ['gap-reference','quote-watch']) {
+  const args = catalog.services.find(s=>s.id===name).exampleBody;
+  const draft = prepareRest({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}});
+  console.log(draft.url, Object.keys(draft.body));
+}
+```
+
+Pass only unsigned input with no secrets. The helper checks the route and top-level keys, preserves values and reports missing fields without filling defaults. Review nested values against OpenAPI. It never sends a request or retries a payment.
+
 ## After a signed attempt
 
 Keep delivery and funds separate. For QTrade exact EVM payments, run this offline on a redacted response summary. Never paste signed headers or credentials. Supply expectedNetwork from the approved request.
