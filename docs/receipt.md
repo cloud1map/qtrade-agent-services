@@ -12,18 +12,21 @@ For analysis, POST the top-level exampleBody from catalog.json to the matching R
 
 ## Convert a misplaced tools/call locally
 
-From the repository root run `node --input-type=module` with the following JavaScript on standard input. This example simulates a caller that mistakenly wrapped a REST analysis in JSON-RPC. These two analysis names are not MCP discovery tools.
+From the repository root run `node --input-type=module` with the following JavaScript on standard input. This example simulates a caller that mistakenly wrapped a REST analysis in JSON-RPC. These five analysis names are not MCP discovery tools.
 
 ```js
 import {readFileSync} from 'node:fs';
-import {prepareRest} from './examples/javascript/prepare-rest.mjs';
+import {prepareRest,prepareBody} from './examples/javascript/prepare-rest.mjs';
 const catalog = JSON.parse(readFileSync('catalog.json','utf8'));
-for (const name of ['gap-reference','quote-watch']) {
+for (const name of ['gap-reference','gap-net','quote-watch','budget-plan','budget-audit']) {
   const args = catalog.services.find(s=>s.id===name).exampleBody;
+  console.log(name, prepareBody(name, {}).missing); // simulate empty REST input
   const draft = prepareRest({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}});
   console.log(draft.url, Object.keys(draft.body));
 }
 ```
+
+For plain REST input use `prepareBody(name, args)` directly. On `missing_fields`, collect the listed values from the caller before building a new draft. Never invent a ledger, spending limit or previous attempt state.
 
 Pass only unsigned input with no secrets. The helper checks the route and top-level keys, preserves values and reports missing fields without filling defaults. Review nested values against OpenAPI. It never sends a request or retries a payment.
 
