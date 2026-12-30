@@ -21,6 +21,15 @@ export async function request(url, body, headers = {}) {
   return { status: response.status, headers: response.headers, body: payload };
 }
 
+export function checkCatalogPrice(price, amount) {
+  if (typeof price !== 'string' || !/^(0|[1-9][0-9]*)\.[0-9]{1,6}$/.test(price))
+    throw new Error('Invalid local catalog price');
+  const [whole, fraction] = price.split('.');
+  const expected = BigInt(whole + fraction.padEnd(6, '0'));
+  if (expected <= 0n || String(amount) !== String(expected))
+    throw new Error('Quote differs from the local catalog price. Stop and review the terms.');
+}
+
 export function validateChallenge(raw, endpoint, maxAtomic, policy = catalog.payment) {
   const challenge = decodeHeader(raw);
   if (challenge.x402Version !== 2 || challenge.resource?.url !== endpoint)
@@ -104,6 +113,7 @@ export async function main(args) {
   const raw = initial.headers.get('PAYMENT-REQUIRED');
   if (!raw) throw new Error('Missing PAYMENT-REQUIRED header; no payment attempted');
   const option = validateChallenge(raw, service.endpoint, BigInt(options['max-atomic'] ?? '30000'));
+  checkCatalogPrice(service.referencePriceUsd, option.amount);
   console.log('Payment terms:', JSON.stringify(option));
   if (!options.pay) {
     console.log('Preview only. No wallet access, signing, or payment. Use --pay --max-atomic LIMIT to continue interactively.');

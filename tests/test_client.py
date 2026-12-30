@@ -100,5 +100,20 @@ class PaymentContract(unittest.TestCase):
             self.assertNotIn('jsonrpc', s['exampleBody'])
 
 
+class LocalPriceTest(unittest.TestCase):
+    def test_exact_price(self):
+        client.check_catalog_price('0.000001', '1')
+        for price in [None, '1e-2', '0.0100001', '0.00']:
+            with self.assertRaises(ValueError):
+                client.check_catalog_price(price, '0')
+        for row in client.CATALOG['services']:
+            price = row['referencePriceUsd']
+            units = round(float(price)*1000000)
+            client.check_catalog_price(price, str(units))
+            for diff in [-1, 1]:
+                with self.assertRaises(ValueError):
+                    client.check_catalog_price(price, str(units+diff))
+
+
 if __name__ == '__main__':
     unittest.main()

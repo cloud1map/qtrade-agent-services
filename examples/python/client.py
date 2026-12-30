@@ -90,6 +90,15 @@ def show_response(status, headers, body):
         print(json.dumps(decode_header(headers['PAYMENT-RESPONSE']), ensure_ascii=False, indent=2))
 
 
+def check_catalog_price(price, amount):
+    if not isinstance(price, str) or not re.fullmatch(r'(0|[1-9][0-9]*)\.[0-9]{1,6}', price):
+        raise ValueError('Invalid local catalog price')
+    whole, fraction = price.split('.')
+    expected = int(whole + fraction.ljust(6, '0'))
+    if expected <= 0 or str(amount) != str(expected):
+        raise ValueError('Quote differs from the local catalog price. Stop and review the terms.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('service', nargs='?', default='url-drain-risk')
@@ -127,6 +136,7 @@ def main():
     if not raw:
         raise RuntimeError('Missing PAYMENT-REQUIRED header; no payment attempted')
     option = validate_challenge(raw, service['endpoint'], args.max_atomic or 30000)
+    check_catalog_price(service.get('referencePriceUsd'), option['amount'])
     print('Payment terms:', json.dumps(option, ensure_ascii=False))
     if not args.pay:
         print('Preview only. No wallet access, signing, or payment. Use --pay --max-atomic LIMIT to continue interactively.')

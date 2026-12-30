@@ -1,5 +1,7 @@
 # QTrade Agent Services
 
+The Python and JavaScript X Layer CLIs stop before signing if the quoted amount differs from the local catalog price, even below your spending cap. Review changes independently before updating your local copy. A price match never authorizes payment.
+
 [MCP vs REST troubleshooting and offline receipt checks](docs/receipt.md)
 
 [Browse 43 APIs and try unsigned quotes](https://api.qtrade.top/) · [Integration guide](https://api.qtrade.top/guide/) · [llms.txt](https://api.qtrade.top/llms.txt)

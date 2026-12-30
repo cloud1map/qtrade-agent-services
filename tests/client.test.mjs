@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { catalog, validateChallenge, replayOnce, request, main } from '../examples/javascript/client.mjs';
+import { catalog, checkCatalogPrice, validateChallenge, replayOnce, request, main } from '../examples/javascript/client.mjs';
+
+test('reject price drift even within the spending limit', () => {
+  checkCatalogPrice('0.000001', '1');
+  for (const price of [null, '1e-2', '0.0100001', '0.00']) assert.throws(()=>checkCatalogPrice(price,'0'));
+  for (const row of catalog.services) {
+    const units = Math.round(Number(row.referencePriceUsd)*1e6);
+    checkCatalogPrice(row.referencePriceUsd, String(units));
+    for (const diff of [-1,1]) assert.throws(()=>checkCatalogPrice(row.referencePriceUsd,String(units+diff)));
+  }
+});
 
 const endpoint = 'https://api.qtrade.top/okx/url-drain-risk';
 const encode = value => Buffer.from(JSON.stringify(value)).toString('base64');
