@@ -1,0 +1,76 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "QTrade input examples",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.qtrade.top"
+    }
+  ],
+  "paths": {
+    "/free/schema/perp-carry": {
+      "get": {
+        "operationId": "describe_perp_carry",
+        "summary": "Hedged carry input specification and sample, no payment or analysis",
+        "responses": {
+          "200": {
+            "description": "Free schema document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "exampleBody": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "requestBodyFields": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/free/schema/budget-plan": {
+      "get": {
+        "operationId": "describe_budget_plan",
+        "summary": "Batch budget input specification and sample, no payment or analysis",
+        "responses": {
+          "200": {
+            "description": "Free schema document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "exampleBody": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "requestBodyFields": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

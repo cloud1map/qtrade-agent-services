@@ -1,5 +1,7 @@
 # QTrade Agent Services
 
+[Free calculators](https://agents.qtrade.top/tools/) · [Risk Monitor](https://github.com/cloud1map/qtrade-risk-monitor) · [n8n, Dify and OpenClaw setup](docs/free-tools.md)
+
 The Python and JavaScript X Layer CLIs stop before signing if the quoted amount differs from the local catalog price, even below your spending cap. Review changes independently before updating your local copy. A price match never authorizes payment.
 
 [MCP vs REST troubleshooting and offline receipt checks](docs/receipt.md)
