@@ -1,5 +1,7 @@
 # QTrade Agent Services
 
+**Seeing HTTP 405 or a JSON-RPC error?** Run `python -B examples/python/discover.py perp-carry` from this repository. This [read-only example](examples/python/discover.py) uses POST on /mcp and prints the REST URL, required fields and reference price. It never signs or pays. Stop on 405 instead of looping GET requests. Check payment status before retrying any interrupted paid operation.
+
 [Free calculators](https://agents.qtrade.top/tools/) · [Risk Monitor](https://github.com/cloud1map/qtrade-risk-monitor) · [n8n, Dify and OpenClaw setup](docs/free-tools.md)
 
 The Python and JavaScript X Layer CLIs stop before signing if the quoted amount differs from the local catalog price, even below your spending cap. Review changes independently before updating your local copy. A price match never authorizes payment.
