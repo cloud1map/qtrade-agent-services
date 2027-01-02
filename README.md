@@ -1,5 +1,7 @@
 # QTrade Agent Services
 
+**Missing inputs?** Run `echo '{}' | python -B examples/python/check_fields.py preflight` in Bash or PowerShell. Expect exit 1 with missing fields `chain` and `from`. Pipe your unsigned JSON object instead to check any catalog ID offline. [The checker](examples/python/check_fields.py) uses the 2027-01-02 OpenAPI required lists. It flags missing, null or blank required fields and counts undocumented keys without printing values. Exit 0 only covers top-level keys. Verify nested types, business rules and the live schema before use.
+
 **Seeing HTTP 405 or a JSON-RPC error?** Run `python -B examples/python/discover.py perp-carry` from this repository. This [read-only example](examples/python/discover.py) uses POST on /mcp and prints the REST URL, required fields and reference price. It never signs or pays. Stop on 405 instead of looping GET requests. Check payment status before retrying any interrupted paid operation.
 
 [Free calculators](https://agents.qtrade.top/tools/) · [Risk Monitor](https://github.com/cloud1map/qtrade-risk-monitor) · [n8n, Dify and OpenClaw setup](docs/free-tools.md)

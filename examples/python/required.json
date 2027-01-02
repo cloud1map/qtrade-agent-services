@@ -1,0 +1,184 @@
+{
+  "preflight": [
+    "chain",
+    "from"
+  ],
+  "approval-exposure": [
+    "chain",
+    "wallet"
+  ],
+  "address-trust": [
+    "address",
+    "chain"
+  ],
+  "token-tradeability": [
+    "chain",
+    "token"
+  ],
+  "agent-counterparty": [
+    "listed",
+    "rating",
+    "serviceCount",
+    "soldCount"
+  ],
+  "url-drain-risk": [
+    "url"
+  ],
+  "defi-protocol-health": [
+    "protocol"
+  ],
+  "defi-yield-pool-risk": [],
+  "defi-stablecoin-peg": [
+    "symbol"
+  ],
+  "defi-chain-momentum": [
+    "chain"
+  ],
+  "defi-protocol-revenue": [
+    "protocol"
+  ],
+  "defi-opportunity-rank": [],
+  "market-funding-stress": [
+    "symbol"
+  ],
+  "market-open-interest-anomaly": [
+    "symbol"
+  ],
+  "market-long-short-crowding": [
+    "symbol"
+  ],
+  "market-liquidation-risk": [
+    "symbol"
+  ],
+  "market-volatility-regime": [
+    "symbol"
+  ],
+  "market-cex-price-divergence": [
+    "symbol"
+  ],
+  "market-trend-strength": [
+    "symbol"
+  ],
+  "market-breakout-fakeout": [
+    "symbol"
+  ],
+  "perp-impact": [
+    "book",
+    "sizes"
+  ],
+  "perp-persistence": [
+    "intervalHours",
+    "periods"
+  ],
+  "perp-carry": [
+    "basisLossBps",
+    "borrowBps",
+    "fundingBps",
+    "periods",
+    "perp",
+    "perpFeeBps",
+    "qty",
+    "spot",
+    "spotFeeBps"
+  ],
+  "lending-health": [
+    "block",
+    "collateral",
+    "debts"
+  ],
+  "lending-drawdown": [
+    "asset",
+    "block",
+    "changePct",
+    "collateral",
+    "debts"
+  ],
+  "lending-depeg": [
+    "asset",
+    "block",
+    "changePct",
+    "collateral",
+    "debts"
+  ],
+  "lending-buffer": [
+    "block",
+    "collateral",
+    "debts",
+    "depositThresholdPct",
+    "target"
+  ],
+  "portfolio-concentration": [
+    "positions"
+  ],
+  "portfolio-stable": [
+    "positions"
+  ],
+  "portfolio-protocol": [
+    "positions"
+  ],
+  "portfolio-stress": [
+    "positions",
+    "shocks"
+  ],
+  "prediction-rules": [
+    "text"
+  ],
+  "prediction-ambiguity": [
+    "text"
+  ],
+  "prediction-exit": [
+    "bids",
+    "feeBps",
+    "shares"
+  ],
+  "prediction-compare": [
+    "a",
+    "b"
+  ],
+  "settlement-receipt": [
+    "chain",
+    "hash"
+  ],
+  "settlement-transfer": [
+    "amount",
+    "chain",
+    "hash",
+    "recipient",
+    "token"
+  ],
+  "settlement-timeout": [
+    "chain",
+    "hash",
+    "minConfirmations"
+  ],
+  "gap-reference": [
+    "asOf",
+    "prediction",
+    "reference"
+  ],
+  "gap-net": [
+    "asOf",
+    "prediction",
+    "reference"
+  ],
+  "quote-watch": [
+    "expected",
+    "observed"
+  ],
+  "budget-plan": [
+    "calls",
+    "day",
+    "expected",
+    "feeCeiling",
+    "observed",
+    "perCall",
+    "priorAttempt",
+    "task"
+  ],
+  "budget-audit": [
+    "asOfMs",
+    "entries",
+    "limit",
+    "maxCallsPerMinute"
+  ]
+}
